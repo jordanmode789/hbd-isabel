@@ -1,0 +1,3148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Isabel! (21 Desember 2008)</title>
+  <style>
+    :root {
+      --bg-blush: #fff2f6;
+      --bg-soft: #ffe6ef;
+      --win-surface: #fffafc;
+      --win-panel: #fff5f9;
+      --win-light: #ffffff;
+      --win-border: #e59ab8;
+      --win-dark: #c96f95;
+      --win-darker: #8f3b5f;
+      --ink: #3f1c2d;
+      --ink-muted: #7d4a62;
+      --pink-main: #e85d92;
+      --pink-soft: #f9b8d1;
+      --pink-pale: #ffeaf2;
+      --pink-deep: #b82d63;
+      --accent-gold: #ffd479;
+      --accent-mint: #b8f2e6;
+      --shadow-soft: 5px 5px 0 rgba(190, 92, 134, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 80px 0;
+      font-family: "Trebuchet MS", "Segoe UI", "Comic Neue", system-ui, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-blush);
+      background-image:
+        radial-gradient(rgba(232, 93, 146, 0.14) 1.25px, transparent 1.25px),
+        radial-gradient(rgba(249, 184, 209, 0.28) 1.5px, transparent 1.5px);
+      background-size: 44px 44px, 88px 88px;
+      background-position: 0 0, 22px 22px;
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    /* ================= DARK MYSTERIOUS INTRO + FLASHBANG ================= */
+    #intro-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      background:
+        radial-gradient(circle at 50% 42%, #210d1b 0%, #0b0409 55%, #020102 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #f4dfe8;
+    }
+
+    #intro-gate::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+    }
+
+    #intro-gate.gone {
+      display: none;
+    }
+
+    .intro-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(18, 10, 16, 0.94);
+      color: #f4e2ea;
+      border: 2px solid #593349;
+      box-shadow: 0 0 60px rgba(232, 93, 146, 0.14), 10px 10px 0 rgba(0, 0, 0, 0.85);
+      max-width: 410px;
+      width: 100%;
+      animation: intro-breathe 3.6s ease-in-out infinite;
+    }
+
+    @keyframes intro-breathe {
+      0%, 100% { box-shadow: 0 0 42px rgba(232, 93, 146, 0.12), 10px 10px 0 rgba(0, 0, 0, 0.85); }
+      50% { box-shadow: 0 0 70px rgba(232, 93, 146, 0.24), 10px 10px 0 rgba(0, 0, 0, 0.85); }
+    }
+
+    .intro-card .win-titlebar {
+      background: linear-gradient(90deg, #1f0e19, #3b192d);
+      color: #d8a7bc;
+      border-bottom: 1px solid #593349;
+    }
+
+    .intro-card .win-titlebar .win-btns span {
+      background: #23121c;
+      color: #c58ea6;
+      border-color: #6b3f57 #0f070c #0f070c #6b3f57;
+    }
+
+    .intro-body {
+      padding: 32px 22px 28px;
+    }
+
+    .intro-whisper {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #b77e97;
+      margin: 0 0 12px;
+      opacity: 0.85;
+    }
+
+    .intro-gift {
+      font-size: 54px;
+      filter: grayscale(0.45) brightness(0.85) drop-shadow(0 0 18px rgba(232, 93, 146, 0.45));
+      animation: gift-wiggle 2.4s ease-in-out infinite;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    @keyframes gift-wiggle {
+      0%, 100% { transform: rotate(-4deg) scale(1); }
+      50% { transform: rotate(4deg) scale(1.05); }
+    }
+
+    .intro-title {
+      margin: 8px 0 6px;
+      font-family: "Courier New", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #ffe3ee;
+    }
+
+    .intro-sub {
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 6px 0 18px;
+      color: #b58ea0;
+    }
+
+    #btn-open-flashbang {
+      margin-top: 6px;
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 12px 26px;
+      background: #2b1322;
+      color: #ffd6e6;
+      border: 2px solid #9c5273;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(232, 93, 146, 0.18), 4px 4px 0 #000;
+      transition: all 0.2s ease;
+    }
+
+    #btn-open-flashbang:hover {
+      background: #e85d92;
+      color: #fff;
+      border-color: #ffd6e6;
+      box-shadow: 0 0 28px rgba(232, 93, 146, 0.5), 4px 4px 0 #000;
+    }
+
+    #flashbang-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 25000;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #flashbang-overlay.bang {
+      animation: flash-fade 2.8s cubic-bezier(.1, .75, .25, 1) forwards;
+    }
+
+    @keyframes flash-fade {
+      0% { opacity: 1; }
+      38% { opacity: 1; }
+      72% { opacity: 0.68; }
+      100% { opacity: 0; }
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Subtle Floating OST Indicator */
+    .ost-pill {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 8000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 250, 252, 0.94);
+      border: 2px solid var(--win-dark);
+      box-shadow: 3px 3px 0 rgba(190, 92, 134, 0.22);
+      padding: 6px 10px;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--ink);
+      backdrop-filter: blur(4px);
+    }
+
+    .ost-bar {
+      width: 50px;
+      height: 6px;
+      background: #ffe0ec;
+      border: 1px solid var(--win-dark);
+      overflow: hidden;
+    }
+
+    .ost-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f48fb1, #e85d92);
+      transition: width 0.2s ease;
+    }
+
+    .ost-toggle {
+      background: var(--pink-pale);
+      border: 1.5px solid var(--win-dark);
+      color: var(--ink);
+      font-size: 11px;
+      padding: 2px 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+    }
+
+    .ost-toggle:hover {
+      background: #ffd6e6;
+    }
+
+    /* Top scrolling marquee */
+    .marquee-wrap {
+      background: #f9b8d1;
+      color: #5e1937;
+      border-top: 2px solid #ffffff;
+      border-bottom: 2px solid var(--win-dark);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1.2px;
+      font-family: "Courier New", monospace;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll-left 28s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Main container */
+    .container {
+      max-width: 860px;
+      margin: 26px auto 0;
+      padding: 0 14px;
+    }
+
+    /* Windows 98 style panel (Minimalist Pink) */
+    .win-box {
+      background: var(--win-surface);
+      border: 2px solid;
+      border-color: var(--win-light) var(--win-dark) var(--win-dark) var(--win-light);
+      outline: 1px solid rgba(143, 59, 95, 0.28);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+    }
+
+    .win-titlebar {
+      background: linear-gradient(90deg, #e86a9d 0%, #f49ec0 100%);
+      color: #ffffff;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      letter-spacing: 0.4px;
+    }
+
+    .win-titlebar .win-btns {
+      display: flex;
+      gap: 4px;
+    }
+
+    .win-titlebar .win-btns span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 16px;
+      background: var(--pink-pale);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: bold;
+      border: 1.5px solid;
+      border-color: #fff var(--win-dark) var(--win-dark) #fff;
+    }
+
+    .win-body {
+      padding: 16px;
+    }
+
+    /* Minimalist Pink Scroll Interval Blocks */
+    .scroll-interval {
+      min-height: 48vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 18px;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .scroll-interval.tall {
+      min-height: 58vh;
+    }
+
+    .scroll-interval.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .interval-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink-main);
+      opacity: 0.45;
+      margin-bottom: 16px;
+    }
+
+    .interval-line {
+      width: 1px;
+      height: 46px;
+      background: linear-gradient(180deg, transparent, var(--win-border), transparent);
+      margin: 14px auto 0;
+    }
+
+    .interval-kicker {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--win-dark);
+      margin: 0 0 8px;
+    }
+
+    .interval-text {
+      font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink);
+      max-width: 560px;
+      margin: 0;
+    }
+
+    .interval-quote {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 2.1vw, 1.12rem);
+      line-height: 1.55;
+      color: var(--pink-deep);
+      max-width: 520px;
+      margin: 12px 0 0;
+      opacity: 0.9;
+    }
+
+    .interval-sub {
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 10px 0 0;
+    }
+
+    /* Hazard / scroll banner bar */
+    .construction-bar {
+      text-align: center;
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--ink);
+      background: repeating-linear-gradient(
+        -45deg,
+        #ffe0ec,
+        #ffe0ec 12px,
+        #f8b8d0 12px,
+        #f8b8d0 24px
+      );
+      padding: 5px;
+      margin-bottom: 14px;
+      border: 2px solid var(--win-dark);
+    }
+
+    .construction-bar span {
+      background: #fffafc;
+      padding: 2px 14px;
+      border: 1px solid var(--win-dark);
+      letter-spacing: 1.5px;
+    }
+
+    /* Hero WordArt header */
+    .hero {
+      text-align: center;
+      padding: 30px 16px 26px;
+      background: linear-gradient(180deg, #fffafc 0%, #ffe6ef 100%);
+      border: 3px solid var(--win-border);
+      outline: 2px solid #ffffff;
+      box-shadow: 0 0 0 4px rgba(232, 93, 146, 0.14), 8px 8px 0 rgba(190, 92, 134, 0.18);
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--pink-main);
+      color: #fff;
+      font-family: "Courier New", monospace;
+      font-size: 11.5px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      padding: 3px 12px;
+      border: 2px solid var(--win-darker);
+      margin-bottom: 10px;
+    }
+
+    .wordart {
+      margin: 6px 0 8px;
+      font-family: Impact, "Arial Black", "Trebuchet MS", sans-serif;
+      font-size: clamp(2.1rem, 6.2vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #c2185b, #f06292, #ff8fab, #c2185b);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(2px 2px 0 rgba(143, 59, 95, 0.25));
+      animation: pink-shift 5s linear infinite, slight-wobble 3.2s ease-in-out infinite;
+    }
+
+    @keyframes pink-shift {
+      to { background-position: 200% center; }
+    }
+
+    @keyframes slight-wobble {
+      0%, 100% { transform: rotate(-0.8deg) scale(1); }
+      50% { transform: rotate(0.8deg) scale(1.015); }
+    }
+
+    .hero-zh {
+      font-size: clamp(1rem, 2.8vw, 1.35rem);
+      color: var(--pink-deep);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin: 6px 0 10px;
+    }
+
+    .hero-nicknames {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .nick-chip {
+      background: #ffffff;
+      border: 1.5px solid var(--win-border);
+      color: var(--ink);
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 10px;
+    }
+
+    .hero-sub {
+      color: var(--ink-muted);
+      font-family: "Courier New", monospace;
+      font-size: 12.5px;
+      margin: 0;
+    }
+
+    /* Two-column retro grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Spotlight photo stage */
+    .spotlight-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background:
+        conic-gradient(#ffe6ef 0 25%, #fff5f9 0 50%, #ffe6ef 0 75%, #fff5f9 0) 0 0 / 28px 28px;
+      border: 2px solid var(--win-border);
+      padding: 58px 14px 18px;
+      overflow: hidden;
+    }
+
+    .alip-frame {
+      position: relative;
+      width: 230px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 6px solid #fff;
+      outline: 2px solid var(--win-dark);
+      box-shadow: 0 0 0 1px rgba(143, 59, 95, 0.2), 6px 8px 0 rgba(190, 92, 134, 0.26);
+      background: #f5d8e4;
+      transition: transform 0.25s ease;
+    }
+
+    .alip-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .alip-frame.spin {
+      animation: alip-spin 1.1s linear infinite;
+    }
+
+    .alip-frame.bounce {
+      animation: alip-bounce 0.45s cubic-bezier(.36,1.6,.5,1) infinite alternate;
+    }
+
+    .alip-frame.wide {
+      transform: scaleX(1.5) scaleY(0.84);
+    }
+
+    .alip-frame.wide.bounce {
+      animation: alip-wide-bounce 0.45s ease-in-out infinite alternate;
+    }
+
+    @keyframes alip-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes alip-bounce {
+      from { transform: translateY(0) rotate(-3deg); }
+      to { transform: translateY(-16px) rotate(3deg); }
+    }
+
+    @keyframes alip-wide-bounce {
+      from { transform: scaleX(1.52) scaleY(0.82) translateY(0); }
+      to { transform: scaleX(1.52) scaleY(0.82) translateY(-12px); }
+    }
+
+    /* Party hat anchored on Isabel's head in isabel-candid.webp */
+    .party-hat {
+      position: absolute;
+      width: 36%;
+      left: 34%;
+      top: -19%;
+      transform: rotate(9deg);
+      pointer-events: none;
+      filter: drop-shadow(2px 3px 0 rgba(143, 59, 95, 0.28));
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 4;
+    }
+
+    .party-hat.hidden {
+      opacity: 0;
+      transform: rotate(9deg) translateY(-20px) scale(0.5);
+    }
+
+    /* Deal With It pixelated shades anchored on Isabel's eyes in isabel-candid.webp */
+    .deal-shades {
+      position: absolute;
+      width: 26%;
+      left: 38.5%;
+      top: 26.2%;
+      pointer-events: none;
+      filter: drop-shadow(1px 2px 0 rgba(63, 28, 45, 0.35));
+      transition: transform 0.65s cubic-bezier(.2,1.1,.4,1), opacity 0.2s;
+      z-index: 5;
+    }
+
+    .deal-shades.hidden {
+      opacity: 0;
+      transform: translateY(-110px);
+    }
+
+    .spotlight-caption {
+      margin-top: 14px;
+      background: #fffafc;
+      color: var(--pink-deep);
+      font-family: "Courier New", monospace;
+      font-size: 11.5px;
+      font-weight: bold;
+      padding: 5px 10px;
+      border: 1.5px dashed var(--win-dark);
+      text-align: center;
+    }
+
+    /* Retro button styling (Minimalist Pink) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .retro-btn {
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      font-weight: bold;
+      background: #fff5f9;
+      color: var(--ink);
+      padding: 6px 11px;
+      border: 2px solid;
+      border-color: #ffffff var(--win-dark) var(--win-dark) #ffffff;
+      outline: 1px solid rgba(143, 59, 95, 0.22);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s, transform 0.08s;
+    }
+
+    .retro-btn:hover {
+      background: #ffe0ec;
+    }
+
+    .retro-btn:active, .retro-btn.active {
+      border-color: var(--win-dark) #ffffff #ffffff var(--win-dark);
+      background: #f9c6da;
+      transform: translate(1px, 1px);
+    }
+
+    .retro-btn.hot {
+      background: var(--pink-main);
+      color: #fff;
+      border-color: #ffc8de var(--win-darker) var(--win-darker) #ffc8de;
+      font-size: 13px;
+      padding: 9px 16px;
+    }
+
+    .retro-btn.hot:hover {
+      background: #d6407b;
+    }
+
+    /* Birthday Character Stats Card */
+    .stats-sheet {
+      background: #ffffff;
+      color: var(--ink);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12.5px;
+      padding: 18px 16px 36px;
+      border: 2px dashed var(--win-border);
+      box-shadow: 3px 3px 0 rgba(190, 92, 134, 0.15);
+      position: relative;
+      transform: rotate(0.7deg);
+    }
+
+    .stats-sheet h3 {
+      text-align: center;
+      margin: 0 0 2px;
+      font-size: 15px;
+      letter-spacing: 1.5px;
+      color: var(--pink-deep);
+    }
+
+    .stats-sheet .r-sub {
+      text-align: center;
+      font-size: 11px;
+      margin: 0 0 12px;
+      border-bottom: 1px dashed var(--win-border);
+      padding-bottom: 8px;
+      color: var(--ink-muted);
+    }
+
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px dotted #ecc2d3;
+    }
+
+    .stat-line span:first-child {
+      color: var(--ink-muted);
+    }
+
+    .stat-line span:last-child {
+      font-weight: bold;
+      text-align: right;
+    }
+
+    .stat-line.total {
+      border-top: 2px solid var(--pink-main);
+      border-bottom: 2px double var(--pink-main);
+      margin-top: 8px;
+      padding: 7px 0;
+      font-weight: 900;
+      font-size: 13.5px;
+      color: var(--pink-deep);
+    }
+
+    .stamp-verified {
+      position: absolute;
+      bottom: 8px;
+      right: 12px;
+      transform: rotate(-12deg);
+      border: 2.5px solid #e85d92;
+      color: #e85d92;
+      background: rgba(255, 250, 252, 0.92);
+      font-family: Impact, sans-serif;
+      font-size: 14px;
+      padding: 1px 8px;
+      letter-spacing: 1px;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    /* Full photo "Which one is Isabel?" */
+    .photo-outer {
+      position: relative;
+      overflow: hidden;
+      border: 3px solid var(--win-dark);
+      background: #f5e6ec;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .photo-inner {
+      position: relative;
+      width: 100%;
+      transition: transform 0.7s cubic-bezier(.2,.9,.3,1);
+      transform-origin: 52% 29%;
+    }
+
+    .photo-inner.zoomed {
+      transform: scale(2.8);
+    }
+
+    .photo-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .photo-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .photo-svg.hidden {
+      opacity: 0;
+    }
+
+    .enhance-label {
+      display: none;
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(63, 28, 45, 0.9);
+      color: #ffd6e6;
+      font-family: "Courier New", monospace;
+      font-size: 12.5px;
+      font-weight: bold;
+      padding: 5px 12px;
+      border: 2px solid #ff9ec2;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .enhance-label.show {
+      display: block;
+      animation: gentle-blink 1.1s steps(2, start) infinite;
+    }
+
+    @keyframes gentle-blink {
+      0%, 100% { background: rgba(63, 28, 45, 0.9); color: #ffd6e6; }
+      50% { background: #e85d92; color: #fff; }
+    }
+
+    /* ================= CANDID MINI-GAMES ================= */
+    .game-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .game-panel {
+      display: none;
+      background: var(--win-panel);
+      border: 2px solid var(--win-border);
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .game-panel.active {
+      display: block;
+    }
+
+    .game-hud {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: "Courier New", monospace;
+      font-size: 12.5px;
+      font-weight: bold;
+    }
+
+    .hud-chip {
+      background: #fff;
+      border: 1.5px solid var(--win-border);
+      padding: 4px 10px;
+      color: var(--ink);
+    }
+
+    /* Catch Isabel 3x3 Grid */
+    .whack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 340px;
+      margin: 0 auto 12px;
+    }
+
+    .whack-cell {
+      aspect-ratio: 1 / 1;
+      background: #ffeaf2;
+      border: 2px dashed var(--win-border);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s, transform 0.08s;
+      padding: 0;
+    }
+
+    .whack-cell:active {
+      transform: scale(0.95);
+    }
+
+    .whack-cell .mole-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      pointer-events: none;
+    }
+
+    .whack-cell.up {
+      border-style: solid;
+      border-color: var(--pink-main);
+      background: #fff;
+      box-shadow: 0 0 0 2px rgba(232, 93, 146, 0.25);
+    }
+
+    .whack-cell.up .mole-img {
+      display: block;
+      animation: pop-up 0.14s ease-out;
+    }
+
+    .whack-cell.crown::after {
+      content: "👑";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      font-size: 20px;
+      filter: drop-shadow(1px 1px 0 rgba(0,0,0,0.4));
+    }
+
+    .whack-cell.decoy {
+      border-style: solid;
+      border-color: #9e7e8f;
+      background: #f5ebf0;
+    }
+
+    .whack-cell.decoy .decoy-emoji {
+      font-size: 38px;
+      animation: pop-up 0.14s ease-out;
+    }
+
+    .whack-cell.hit-flash {
+      background: #d8f8ee !important;
+      border-color: #36b38b !important;
+    }
+
+    .whack-cell.miss-flash {
+      background: #ffd6de !important;
+      border-color: #d6284f !important;
+    }
+
+    @keyframes pop-up {
+      from { transform: scale(0.45) translateY(25%); opacity: 0.2; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    /* Swap Puzzle 3x3 (landscape 1080x594 matching ASSETS/puzzle.webp) */
+    .puzzle-wrap {
+      position: relative;
+      max-width: 540px;
+      width: 100%;
+      margin: 0 auto 12px;
+    }
+
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      background: var(--win-dark);
+      padding: 3px;
+      border: 2px solid var(--win-darker);
+    }
+
+    .puzzle-tile {
+      aspect-ratio: 1080 / 594;
+      background-image: url("ASSETS/puzzle.webp");
+      background-size: 300% 300%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+
+    .puzzle-tile.selected {
+      border-color: #fff;
+      box-shadow: inset 0 0 0 2px var(--pink-main);
+      transform: scale(0.95);
+    }
+
+    .puzzle-peek {
+      position: absolute;
+      inset: 3px;
+      width: calc(100% - 6px);
+      height: calc(100% - 6px);
+      object-fit: cover;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .puzzle-peek.show {
+      opacity: 0.96;
+    }
+
+    .game-status {
+      min-height: 24px;
+      font-family: "Courier New", monospace;
+      font-size: 12.5px;
+      font-weight: bold;
+      color: var(--pink-deep);
+      margin: 6px 0 8px;
+    }
+
+    /* ================= WISHES WALL ================= */
+    .wishes-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wish-card {
+      border: 2px solid var(--card-border, var(--win-border));
+      background: var(--card-bg, #fff);
+      color: var(--card-ink, var(--ink));
+      box-shadow: 4px 4px 0 rgba(190, 92, 134, 0.16);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 14px;
+      align-items: start;
+      position: relative;
+    }
+
+    .wish-avatar {
+      width: 54px;
+      height: 54px;
+      border: 2px solid var(--card-border, var(--win-dark));
+      background: var(--card-avatar-bg, #fff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .wish-sender {
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .wish-tag {
+      font-family: "Courier New", monospace;
+      font-size: 10.5px;
+      font-weight: bold;
+      padding: 2px 7px;
+      border: 1.5px solid var(--card-border, var(--win-dark));
+      background: var(--card-tag-bg, #fff);
+      color: var(--card-ink, var(--ink));
+    }
+
+    .wish-hal {
+      background: rgba(255, 255, 255, 0.72);
+      border-left: 3px solid var(--card-border, var(--pink-main));
+      padding: 6px 10px;
+      margin-bottom: 9px;
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .wish-hal strong {
+      color: var(--card-accent, var(--pink-deep));
+    }
+
+    .wish-msg {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .wish-media-wrap {
+      margin-top: 8px;
+    }
+
+    .wish-media-label {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .wish-audio {
+      width: 100%;
+      max-width: 380px;
+      height: 36px;
+      display: block;
+    }
+
+    .wish-video {
+      width: 100%;
+      max-width: 360px;
+      max-height: 380px;
+      border: 2px solid var(--card-border, var(--win-dark));
+      background: #1a1016;
+      display: block;
+    }
+
+    .wish-placeholder {
+      margin-top: 6px;
+      padding: 10px 12px;
+      border: 1.5px dashed var(--card-border, var(--win-dark));
+      background: rgba(255, 255, 255, 0.6);
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .wish-placeholder.hal-empty {
+      margin-top: 0;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-style: italic;
+    }
+
+    @media (max-width: 520px) {
+      .wish-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ================= CAKE SECTION ================= */
+    .cake-zone {
+      text-align: center;
+      background: linear-gradient(180deg, #fff5f9 0%, #ffe6ef 100%);
+      border: 2px solid var(--win-border);
+      padding: 20px 12px;
+    }
+
+    .cake-wrapper {
+      display: inline-block;
+      margin: 28px auto 12px;
+      position: relative;
+      padding-top: 46px;
+    }
+
+    .candles-row {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 18px;
+      z-index: 3;
+    }
+
+    .candle {
+      width: 14px;
+      height: 44px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #fff,
+        #fff 5px,
+        #e85d92 5px,
+        #e85d92 10px
+      );
+      border: 2px solid var(--ink);
+      position: relative;
+      cursor: pointer;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .candle::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 6px;
+      background: #401b2c;
+    }
+
+    .flame {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 20px;
+      background: radial-gradient(circle at 50% 70%, #fff 0%, #ffea00 45%, #ff7597 85%, transparent 100%);
+      border-radius: 50% 50% 45% 45%;
+      animation: flicker 0.18s infinite alternate;
+      box-shadow: 0 0 12px #ffc15e;
+    }
+
+    .candle.out .flame { display: none; }
+
+    .candle.out::after {
+      content: "💨";
+      position: absolute;
+      top: -24px;
+      left: -4px;
+      font-size: 14px;
+      animation: smoke-up 1s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1) rotate(-4deg); }
+      to { transform: translateX(-50%) scale(1.12, 0.92) rotate(4deg); }
+    }
+
+    @keyframes smoke-up {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.4); }
+    }
+
+    .cake-tier {
+      margin: 0 auto;
+      border: 2px solid var(--ink);
+      position: relative;
+      border-radius: 6px 6px 2px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      color: var(--ink);
+      font-family: "Courier New", monospace;
+    }
+
+    .tier-top {
+      width: 165px;
+      height: 44px;
+      background: linear-gradient(180deg, #ff99be 0%, #ff99be 34%, #fff3f8 34%, #fff3f8 100%);
+    }
+
+    .tier-mid {
+      width: 225px;
+      height: 50px;
+      background: linear-gradient(180deg, #ffffff 0%, #ffffff 30%, #f9c6da 30%, #f9c6da 100%);
+      margin-top: -2px;
+    }
+
+    .tier-bot {
+      width: 285px;
+      height: 54px;
+      background: linear-gradient(180deg, #ffe3ee 0%, #ffe3ee 30%, #f48fb1 30%, #f48fb1 100%);
+      margin-top: -2px;
+    }
+
+    .cake-plate {
+      width: 320px;
+      max-width: 95%;
+      height: 12px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 0 0 12px 12px;
+      margin: -2px auto 0;
+    }
+
+    #wish-status {
+      min-height: 26px;
+      margin-top: 10px;
+      font-weight: bold;
+      font-family: "Courier New", monospace;
+      color: var(--pink-deep);
+      font-size: 13.5px;
+    }
+
+    /* ================= GIFTS + RUNAWAY BUTTON ================= */
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .gifts-grid { grid-template-columns: 1fr; }
+    }
+
+    .gift-card {
+      background: #fff;
+      border: 2px solid var(--win-border);
+      box-shadow: 3px 3px 0 rgba(190, 92, 134, 0.16);
+      padding: 14px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gift-emoji {
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .gift-card h4 {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--pink-deep);
+    }
+
+    .gift-card p {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-family: "Courier New", monospace;
+    }
+
+    .runaway-box {
+      margin-top: 16px;
+      background: #fff0f6;
+      color: var(--pink-deep);
+      border: 2px dashed var(--pink-main);
+      padding: 16px;
+      text-align: center;
+      position: relative;
+      min-height: 122px;
+      overflow: hidden;
+    }
+
+    #runaway-btn {
+      position: relative;
+      background: var(--pink-main);
+      color: #fff;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      font-size: 12px;
+      padding: 6px 12px;
+      border: 2px solid;
+      border-color: #ffc8de var(--win-darker) var(--win-darker) #ffc8de;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      text-align: center;
+      color: var(--ink-muted);
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      margin-top: 10px;
+      padding-bottom: 24px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border: 1.5px solid var(--win-border);
+      background: #ffffff;
+      color: var(--pink-deep);
+    }
+
+    .sincere-note {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--win-border);
+      padding: 16px 18px;
+      max-width: 560px;
+      margin: 12px auto 0;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
+      box-shadow: 4px 4px 0 rgba(190, 92, 134, 0.14);
+    }
+
+    .edit-toolbar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .footer-tua {
+      margin: 28px auto 0;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: clamp(3.5rem, 12vw, 6.2rem);
+      line-height: 0.9;
+      letter-spacing: 10px;
+      color: rgba(232, 93, 146, 0.88);
+      text-shadow: 3px 3px 0 rgba(255, 255, 255, 0.95), 6px 6px 0 rgba(143, 59, 95, 0.18);
+      user-select: none;
+    }
+
+    .footer-tua-sub {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    /* ================= MODAL POPUP ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(63, 28, 45, 0.45);
+      z-index: 9000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      max-width: 460px;
+      width: 100%;
+      background: var(--win-surface);
+      border: 2px solid;
+      border-color: #fff var(--win-dark) var(--win-dark) #fff;
+      box-shadow: 8px 8px 0 rgba(143, 59, 95, 0.25);
+    }
+
+    .modal-content {
+      padding: 18px;
+      text-align: center;
+      background: #ffffff;
+      margin: 10px;
+      border: 1.5px solid var(--win-border);
+      color: var(--ink);
+    }
+
+    .cert-border {
+      border: 5px double var(--pink-main);
+      padding: 16px;
+      background: linear-gradient(135deg, #fffafc, #ffe6ef);
+    }
+
+    .cert-title {
+      font-family: "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--pink-deep);
+      margin: 0 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .floater {
+      position: fixed;
+      font-size: 24px;
+      pointer-events: none;
+      z-index: 9998;
+      animation: float-away 1.8s ease-out forwards;
+      font-weight: 900;
+    }
+
+    @keyframes float-away {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -165px) scale(1.4) rotate(18deg); }
+    }
+  </style>
+</head>
+<body class="locked">
+  <!-- Dark Mysterious Intro Gate -->
+  <div id="intro-gate">
+    <div class="intro-card">
+      <div class="win-titlebar">
+        <span>isabel_21122008.enc</span>
+        <div class="win-btns"><span>_</span><span>□</span><span>X</span></div>
+      </div>
+      <div class="intro-body">
+        <p class="intro-whisper">... 21 . 12 . 2008 ...</p>
+        <div class="intro-gift">🧧</div>
+        <h2 class="intro-title">Ada sesuatu untukmu.</h2>
+        <p class="intro-sub">
+          Tersimpan di dalam arsip ini.<br />
+          Volume open wide
+        </p>
+        <button id="btn-open-flashbang" type="button">BUKA ARSIP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pure White Flashbang Layer -->
+  <div id="flashbang-overlay"></div>
+
+  <!-- Audio Assets -->
+  <audio id="audio-party-horn" src="ASSETS/party-horn.mp3" preload="auto"></audio>
+  <audio id="audio-ost" src="ASSETS/OST.mp3" preload="auto" loop></audio>
+
+  <!-- Subtle Floating OST Fade Indicator -->
+  <div class="ost-pill" id="ost-pill" title="Volume OST mengikuti seberapa jauh kamu scroll">
+    <span>🎵 OST</span>
+    <div class="ost-bar"><div class="ost-bar-fill" id="ost-bar-fill"></div></div>
+    <span id="ost-pct">0%</span>
+    <button class="ost-toggle" id="btn-ost-toggle" type="button">Mute</button>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Classic Scrolling Banner -->
+  <div class="marquee-wrap" title="hover untuk pause">
+    <div class="marquee-track" id="cfg-marquee"></div>
+  </div>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-tag" id="cfg-hero-tag"></div>
+      <h1 class="wordart" id="cfg-hero-title"></h1>
+      <div class="hero-zh" id="cfg-hero-zh"></div>
+      <div class="hero-nicknames">
+        <span class="nick-chip">Ica</span>
+        <span class="nick-chip">bel</span>
+        <span class="nick-chip">Au</span>
+        <span class="nick-chip">Aurel</span>
+      </div>
+      <p class="hero-sub" id="cfg-hero-sub"></p>
+    </header>
+
+    <!-- Scroll Bar -->
+    <div class="construction-bar">
+      <span id="cfg-banner-bar"></span>
+    </div>
+
+    <!-- Scroll Interval 1 -->
+    <section class="scroll-interval">
+      <div class="interval-dot"></div>
+      <p class="interval-kicker">01 / start slow</p>
+      <p class="interval-text">Jangan buru-buru scrollnya — take your time.</p>
+      <p class="interval-quote">“The best things in life are meant to be felt slowly.”</p>
+      <p class="interval-sub">pelan-pelan aja... turn up the volume, musiknya baru mau nyala.</p>
+      <div class="interval-line"></div>
+    </section>
+
+    <!-- Top 2-column section -->
+    <div class="split-grid">
+      <!-- Left: Isabel Spotlight -->
+      <section class="win-box">
+        <div class="win-titlebar">
+          <span>isabel_star_of_the_day.exe</span>
+          <div class="win-btns"><span>_</span><span>□</span><span>X</span></div>
+        </div>
+        <div class="win-body">
+          <div class="spotlight-stage">
+            <div class="alip-frame" id="alip-frame">
+              <svg class="party-hat" id="party-hat" viewBox="0 0 120 120" aria-hidden="true">
+                <polygon points="60,12 18,105 102,105" fill="#e85d92" stroke="#3f1c2d" stroke-width="5" stroke-linejoin="round" />
+                <line x1="40" y1="58" x2="80" y2="58" stroke="#ffe6ef" stroke-width="8" />
+                <line x1="27" y1="84" x2="93" y2="84" stroke="#ffd479" stroke-width="8" />
+                <circle cx="60" cy="14" r="11" fill="#ffd479" stroke="#3f1c2d" stroke-width="4" />
+              </svg>
+
+              <svg class="deal-shades hidden" id="deal-shades" viewBox="0 0 120 40" aria-hidden="true">
+                <rect x="0" y="6" width="120" height="8" fill="#3f1c2d" />
+                <rect x="6" y="14" width="44" height="16" fill="#3f1c2d" />
+                <rect x="70" y="14" width="44" height="16" fill="#3f1c2d" />
+                <rect x="14" y="18" width="8" height="4" fill="#fff" />
+                <rect x="24" y="22" width="6" height="4" fill="#fff" />
+                <rect x="78" y="18" width="8" height="4" fill="#fff" />
+                <rect x="88" y="22" width="6" height="4" fill="#fff" />
+              </svg>
+
+              <img src="ASSETS/isabel-candid.webp" alt="Foto candid Isabel" />
+            </div>
+
+            <div class="spotlight-caption" id="alip-caption">
+              RANK: #1 BIRTHDAY GIRL (Isabel) • VIBE: 10/10
+            </div>
+
+            <div class="btn-row">
+              <button class="retro-btn active" id="btn-hat" type="button">🎉 Party Hat</button>
+              <button class="retro-btn" id="btn-shades" type="button">😎 Cool Shades</button>
+              <button class="retro-btn" id="btn-bounce" type="button">🦘 Bounce</button>
+              <button class="retro-btn" id="btn-spin" type="button">🌀 Spin</button>
+              <button class="retro-btn" id="btn-wide" type="button">↔ Wide Ica</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Birthday Profile / Stats -->
+      <section class="win-box">
+        <div class="win-titlebar">
+          <span>isabel_stats_2026.txt</span>
+          <div class="win-btns"><span>_</span><span>□</span><span>X</span></div>
+        </div>
+        <div class="win-body">
+          <div class="stats-sheet">
+            <h3>*** BIRTHDAY DOSSIER ***</h3>
+            <p class="r-sub">
+              SUBJECT: ISABEL<br />
+              BORN: 21 DESEMBER 2008
+            </p>
+            <div class="stat-line"><span>asal</span><span>Israel</span></div>
+            <div class="stat-line"><span>tanggal lahir</span><span>21 Desember 2008</span></div>
+            <div class="stat-line"><span>umur hari ini</span><span>18 tahun ayayaya</span></div>
+            <div class="stat-line"><span>status</span><span>ambition girl</span></div>
+            <div class="stat-line"><span>energy</span><span>positif &amp; fast flow</span></div>
+            <div class="stat-line"><span>catatan criminal</span><span>bentak dosen dan rektor</span></div>
+            <div class="stat-line total">
+              <span>STATUS BARU:</span><span>RESMI TUA</span>
+            </div>
+            <p style="font-size:11px; text-align:center; margin:10px 0 0; color:var(--ink-muted);">
+              21.12.2008 — 21.12.2026 • HBD!
+            </p>
+            <div class="stamp-verified">TUA</div>
+          </div>
+
+          <div class="btn-row" style="margin-top:16px;">
+            <button class="retro-btn hot" id="btn-confetti" type="button">
+              🎊 FIRE CONFETTI 🎊
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Scroll Interval 2 -->
+    <section class="scroll-interval tall">
+      <div class="interval-dot"></div>
+      <p class="interval-kicker">02 / who's the star?</p>
+      <p class="interval-text">Di antara banyak wajah, still easy to spot the birthday girl.</p>
+      <p class="interval-quote">“Some people just quietly make every room feel a little brighter.”</p>
+      <p class="interval-sub">masih bisa nebak nggak yang mana Isabel?</p>
+      <div class="interval-line"></div>
+    </section>
+
+    <!-- Photo Identification Section -->
+    <section class="win-box">
+      <div class="win-titlebar">
+        <span>evidence_photo_FINAL_v2.webp</span>
+        <div class="win-btns"><span>_</span><span>□</span><span>X</span></div>
+      </div>
+      <div class="win-body">
+        <p style="margin:0 0 12px; text-align:center; font-size:14px;" id="cfg-photo-psa"></p>
+
+        <div class="photo-outer">
+          <div class="photo-inner" id="photo-inner">
+            <img src="ASSETS/isabel-with-stranger.webp" alt="Foto bersama dengan Isabel paling tengah" />
+
+            <!-- Hand-drawn SVG arrows matched to 480x640 aspect -->
+            <svg class="photo-svg" id="photo-svg" viewBox="0 0 480 640" aria-hidden="true">
+              <defs>
+                <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow dx="1.5" dy="1.5" stdDeviation="0" flood-color="rgba(63,28,45,0.45)" />
+                </filter>
+              </defs>
+
+              <!-- Circle around Isabel's head (center girl: x=52%, y=29%) -->
+              <ellipse cx="250" cy="186" rx="38" ry="44"
+                fill="none" stroke="#e85d92" stroke-width="4.5" stroke-dasharray="9 5"
+                transform="rotate(-4 250 186)" filter="url(#soft-shadow)" />
+
+              <!-- Arrow pointing down to Isabel from top clean white area -->
+              <path d="M 248 96 Q 252 118 250 138"
+                fill="none" stroke="#e85d92" stroke-width="7" stroke-linecap="round"
+                filter="url(#soft-shadow)" />
+              <polygon points="250,145 239,130 261,130"
+                fill="#e85d92" stroke="#3f1c2d" stroke-width="2" />
+
+              <!-- Label box for Isabel -->
+              <g transform="translate(132, 34) rotate(-2)" filter="url(#soft-shadow)">
+                <rect x="0" y="0" width="232" height="58" rx="4" fill="#ffe6ef" stroke="#3f1c2d" stroke-width="3" />
+                <text id="svg-isabel-line1" x="116" y="25" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="20" fill="#b82d63"></text>
+                <text id="svg-isabel-line2" x="116" y="46" text-anchor="middle" font-family="Courier New, monospace" font-weight="bold" font-size="12" fill="#3f1c2d"></text>
+              </g>
+
+              <!-- Subtle label for strangers on left/right -->
+              <path d="M 105 170 Q 112 190 128 210"
+                fill="none" stroke="#7d4a62" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round" />
+              <g transform="translate(22, 134) rotate(2)" filter="url(#soft-shadow)">
+                <rect x="0" y="0" width="142" height="36" rx="4" fill="#ffffff" stroke="#7d4a62" stroke-width="2" />
+                <text id="svg-stranger-line1" x="71" y="16" text-anchor="middle" font-family="Courier New, monospace" font-weight="bold" font-size="10.5" fill="#7d4a62"></text>
+                <text id="svg-stranger-line2" x="71" y="29" text-anchor="middle" font-family="Courier New, monospace" font-size="9.5" fill="#7d4a62"></text>
+              </g>
+
+              <path d="M 384 185 Q 378 202 368 218"
+                fill="none" stroke="#7d4a62" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round" />
+              <g transform="translate(332, 146) rotate(-2)" filter="url(#soft-shadow)">
+                <rect x="0" y="0" width="128" height="34" rx="4" fill="#ffffff" stroke="#7d4a62" stroke-width="2" />
+                <text x="64" y="15" text-anchor="middle" font-family="Courier New, monospace" font-weight="bold" font-size="10" fill="#7d4a62">orang misterius</text>
+                <text x="64" y="27" text-anchor="middle" font-family="Courier New, monospace" font-size="9" fill="#7d4a62">bukan yg ultah</text>
+              </g>
+            </svg>
+          </div>
+          <div class="enhance-label" id="enhance-label">
+            🔍 ENHANCE COMPLETE: BENAR, INI ISABEL
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="retro-btn" id="btn-arrows" type="button">🙈 Hide Arrows (Hard Mode)</button>
+          <button class="retro-btn" id="btn-zoom" type="button">🔍 ENHANCE ON ISABEL!!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll Interval 3 -->
+    <section class="scroll-interval tall">
+      <div class="interval-dot"></div>
+      <p class="interval-kicker">03 / play break</p>
+      <p class="interval-text">Growing older is mandatory, tapi tetap main sebentar yuk.</p>
+      <p class="interval-quote">“We don't stop playing because we grow old; we grow old because we stop playing.”</p>
+      <p class="interval-sub">there's a candid game &amp; a puzzle waiting just below.</p>
+      <div class="interval-line"></div>
+    </section>
+
+    <!-- Mini-Games Section with Candid Photo -->
+    <section class="win-box">
+      <div class="win-titlebar">
+        <span>candid_games.exe</span>
+        <div class="win-btns"><span>_</span><span>□</span><span>X</span></div>
+      </div>
+      <div class="win-body">
+        <div class="game-tabs">
+          <button class="retro-btn active" id="tab-catch" type="button">🎯 Tangkap Ica!</button>
+          <button class="retro-btn" id="tab-puzzle" type="button">🧩 Puzzle Candid 3×3</button>
+        </div>
+
+        <!-- Game 1: Whack-a-Candid -->
+        <div class="game-panel active" id="panel-catch">
+          <p style="margin:0 0 10px; font-size:13px; color:var(--ink-muted);">
+            Klik foto candid Isabel secepat mungkin! 👑 = bonus +3, jangan klik 👻 (-1).
+          </p>
+          <div class="game-hud">
+            <span class="hud-chip">Skor: <span id="catch-score">0</span></span>
+            <span class="hud-chip">Waktu: <span id="catch-time">20</span>d</span>
+            <span class="hud-chip">Best: <span id="catch-best">0</span></span>
+          </div>
+          <div class="whack-grid" id="whack-grid"></div>
+          <div class="game-status" id="catch-status">Siap? Klik tombol di bawah buat mulai!</div>
+          <div class="btn-row">
+            <button class="retro-btn hot" id="btn-catch-start" type="button">▶ Mulai (20 detik)</button>
+          </div>
+        </div>
+
+        <!-- Game 2: Tile Swap Puzzle -->
+        <div class="game-panel" id="panel-puzzle">
+          <p style="margin:0 0 10px; font-size:13px; color:var(--ink-muted);">
+            Klik 2 potongan untuk menukar posisinya sampai fotonya kembali utuh.
+          </p>
+          <div class="game-hud">
+            <span class="hud-chip">Gerakan: <span id="puzzle-moves">0</span></span>
+            <span class="hud-chip" id="puzzle-state-chip">Status: Diacak</span>
+          </div>
+          <div class="puzzle-wrap">
+            <div class="puzzle-grid" id="puzzle-grid"></div>
+            <img class="puzzle-peek" id="puzzle-peek" src="ASSETS/puzzle.webp" alt="Preview foto asli" />
+          </div>
+          <div class="game-status" id="puzzle-status">Susun pelan-pelan aja ✦</div>
+          <div class="btn-row">
+            <button class="retro-btn" id="btn-puzzle-shuffle" type="button">🔀 Acak Ulang</button>
+            <button class="retro-btn" id="btn-puzzle-peek" type="button">👀 Intip Asli</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll Interval 4 -->
+    <section class="scroll-interval tall">
+      <div class="interval-dot"></div>
+      <p class="interval-kicker">04 / voices &amp; wishes</p>
+      <p class="interval-text">Words aren't always easy, but people still showed up for you.</p>
+      <p class="interval-quote">“You are loved in more ways than you probably realize.”</p>
+      <p class="interval-sub">13 kotak kecil berisi ucapan, suara, video, &amp; one thing about you.</p>
+      <div class="interval-line"></div>
+    </section>
+
+    <!-- Wishes Section -->
+    <section class="win-box">
+      <div class="win-titlebar">
+        <span id="wishes-titlebar">birthday_wishes_inbox.eml (13 unread)</span>
+        <div class="win-btns"><span>_</span><span>□</span><span>X</span></div>
+      </div>
+      <div class="win-body">
+        <p style="margin:0 0 14px; text-align:center; font-size:13.5px; color:var(--ink-muted);">
+          Ucapan resmi buat <b>Isabel (Ica / bel / Au / Aurel)</b> — lengkap dengan teks, voice note, video, &amp; satu hal tentang Isabel menurut mereka:
+        </p>
+        <div class="wishes-grid" id="wishes-grid"></div>
+      </div>
+    </section>
+
+    <!-- Scroll Interval 5 -->
+    <section class="scroll-interval tall">
+      <div class="interval-dot"></div>
+      <p class="interval-kicker">05 / hopes &amp; wishes</p>
+      <p class="interval-text">Eighteen looks good on you, Isabel.</p>
+      <p class="interval-quote">“May your days be soft, your dreams be loud, and your courage stay steady.”</p>
+      <p class="interval-sub">make a wish, lalu tiup lilinnya di bawah ya.</p>
+      <div class="interval-line"></div>
+    </section>
+
+    <!-- Cake + Song Section -->
+    <section class="win-box">
+      <div class="win-titlebar">
+        <span>totally_real_cake.html</span>
+        <div class="win-btns"><span>_</span><span>□</span><span>X</span></div>
+      </div>
+      <div class="win-body">
+        <div class="cake-zone">
+          <p style="margin:0 0 6px; font-weight:bold; font-size:14px;">
+            Make a wish &amp; klik setiap lilin untuk meniupnya! (0 kalori, pixel-based)
+          </p>
+
+          <div class="cake-wrapper">
+            <div class="candles-row" id="candles-row">
+              <div class="candle" title="klik untuk tiup!"><div class="flame"></div></div>
+              <div class="candle" title="klik untuk tiup!"><div class="flame"></div></div>
+              <div class="candle" title="klik untuk tiup!"><div class="flame"></div></div>
+              <div class="candle" title="klik untuk tiup!"><div class="flame"></div></div>
+              <div class="candle" title="klik untuk tiup!"><div class="flame"></div></div>
+            </div>
+            <div class="cake-tier tier-top">ISABEL ★ 18</div>
+            <div class="cake-tier tier-mid">ICA • BEL • AU</div>
+            <div class="cake-tier tier-bot">21 DESEMBER 2008</div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <div id="wish-status">5 lilin masih menyala 🔥</div>
+
+          <div class="btn-row">
+            <button class="retro-btn" id="btn-blow-all" type="button">💨 Tiup Semua Lilin</button>
+            <button class="retro-btn" id="btn-relight" type="button">🔥 Nyalakan Lagi</button>
+            <button class="retro-btn hot" id="btn-song" type="button">🔊 Play 8-Bit HBD Song</button>
+          </div>
+          <p style="margin:8px 0 0; font-size:11px; font-family:'Courier New', monospace; color:var(--ink-muted);">
+            (peringatan: bunyinya mirip ringtone Nokia 1998)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gifts + Runaway Button -->
+    <section class="win-box">
+      <div class="win-titlebar">
+        <span>claim_your_gift.bat</span>
+        <div class="win-btns"><span>_</span><span>□</span><span>X</span></div>
+      </div>
+      <div class="win-body">
+        <p style="margin:0 0 12px; text-align:center; font-size:13.5px; color:var(--ink-muted);">
+          Pilih hadiah ulang tahun resmimu di bawah ini:
+        </p>
+
+        <div class="gifts-grid">
+          <div class="gift-card">
+            <div class="gift-emoji">💸</div>
+            <h4>Rp 1.000.000.000*</h4>
+            <p>*dibayar pakai uang Monopoli imajiner</p>
+            <button class="retro-btn" type="button" data-gift="money">KLAIM HADIAH</button>
+          </div>
+
+          <div class="gift-card">
+            <div class="gift-emoji">☕</div>
+            <h4>1x Free Matcha / Kopi</h4>
+            <p>voucher traktiran, syarat: tagih langsung</p>
+            <button class="retro-btn" type="button" data-gift="coffee">KLAIM HADIAH</button>
+          </div>
+
+          <div class="gift-card">
+            <div class="gift-emoji">📜</div>
+            <h4>Sertifikat Resmi</h4>
+            <p>bukti sah hari ini milikmu</p>
+            <button class="retro-btn" type="button" data-gift="cert">KLAIM HADIAH</button>
+          </div>
+        </div>
+
+        <div class="runaway-box" id="runaway-box">
+          <div style="font-family:'Courier New', monospace; font-size:12px; margin-bottom:10px;" id="runaway-text">
+            &gt; KLIK DI BAWAH BUAT THR Rp 100.000
+          </div>
+          <button id="runaway-btn" type="button">💰 KLAIM Rp 100.000 💰</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll Interval 6 -->
+    <section class="scroll-interval">
+      <div class="interval-dot"></div>
+      <p class="interval-kicker">06 / closing</p>
+      <p class="interval-text">You made it all the way to the bottom.</p>
+      <p class="interval-quote">“To be known and remembered with warmth is the quietest kind of gift.”</p>
+      <p class="interval-sub">thank you for being you, Aurel. satu kata terakhir di bawah.</p>
+      <div class="interval-line"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="badges">
+        <span class="badge">ICA</span>
+        <span class="badge">BEL</span>
+        <span class="badge">AU</span>
+        <span class="badge">AUREL</span>
+        <span class="badge">21 DES 2008</span>
+        <span class="badge">OFFICIALLY 18</span>
+      </div>
+      <div class="sincere-note" id="cfg-footer-note"></div>
+
+      <div class="edit-toolbar">
+        <button class="retro-btn" id="btn-replay-flash" type="button">Replay kaboom</button>
+      </div>
+
+      <div class="footer-tua">TUA</div>
+      <div class="footer-tua-sub">selamat bertambah usia, isabel.</div>
+    </footer>
+  </main>
+
+  <!-- Retro Popup Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-box">
+      <div class="win-titlebar">
+        <span id="modal-title">message.exe</span>
+        <div class="win-btns">
+          <span id="modal-close-x" style="cursor:pointer;">X</span>
+        </div>
+      </div>
+      <div class="modal-content" id="modal-content"></div>
+      <div style="text-align:center; padding-bottom:12px;">
+        <button class="retro-btn" id="modal-ok" type="button" style="padding:6px 26px;">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+     *  PAGE CONTENT CONFIG (No Edit Text feature)
+     * ===================================================================== */
+    const PAGE_CONFIG = {
+      marquee: "★ HAPPY BIRTHDAY ISABEL ★ 21 DESEMBER 2008 ★ ICA • BEL • AU • AUREL ★ RESMI 18 TAHUN ★ SELAMAT ULANG TAHUN ★ SCROLL PELAN-PELAN ★",
+      heroTag: "21 DESEMBER 2008 • 18TH BIRTHDAY",
+      heroTitle: "HAPPY BIRTHDAY\nISABEL!",
+      heroZh: "Selamat Ulang Tahun yang ke-18 🎀",
+      heroSub: "sebuah halaman pink kecil buat kamu.",
+      bannerBar: "↓ SCROLL LEBIH JAUH UNTUK MEMULAI ↓",
+      photoPsa: "Buat yang masih bingung: Isabel ada di paling tengah 👇",
+      svgIsabelLine1: "INI DIA! ISABEL",
+      svgIsabelLine2: "the birthday girl ✨",
+      svgStrangerLine1: "bukan yg ultah",
+      svgStrangerLine2: "numpang lewat",
+      footerNote: "Happy Birthday, Isabel (Ica, bel, Au, Aurel)! 🎉 Semoga di usia yang ke-18 ini semua hal baik pelan-pelan datang, target yang lagi dikejar tercapai satu per satu, kuliahnya lancar, dan jangan lupa tetap simpan halaman kecil ini.",
+      certName: "ISABEL (AUREL)",
+      certDate: "21 Desember 2026",
+    };
+
+    /* =====================================================================
+     *  13 WISH CARDS DATA — synced with ASSETS/<folder>/
+     *  Automatic detection handles missing ucapan.txt / ucapan.mp3 / ucapan.mp4
+     *  and replaces missing media with clean placeholders.
+     *  Over HTTP(S), live fetch refreshes .txt files automatically.
+     * ===================================================================== */
+    const WISHES_DATA = [
+      {
+        id: "cila",
+        folder: "Cila",
+        sender: "Cila",
+        tag: "Besto Friendo",
+        hal: "3 things abt u:\nCantik (obviously gurllllll)\nRajin\nTekun",
+        ucapan: "🥳🎊 Selamat Ulang Tahun Kawanku Isabel 🎊🥳\n\nKiranya dirimu ini semakin bersemangat dan berjuang dalam perkuliahan, senantiasa dilindungi oleh Tuhan, diberikan rezeki yang melimpah, semakin cantik sehari-hari, selalu senang, ingat dan sayang dengan orang tua, diberikan kelancaran dan jalan keluar dari Tuhan dalam segala kesulitan yang sedang dihadapi, dan tentunya semakin dekat dengan sesama disekitar mu yaaaaa 🎂🎁🎉",
+        stripWhatsAppBold: true,
+        expectMedia: false,
+      },
+      {
+        id: "jefri",
+        folder: "Jefri",
+        sender: "Jefri Epstein",
+        tag: "a multimillioner bangkanese",
+        hal: "bingung jir",
+        ucapan: "Hbd aurel",
+        expectMedia: false,
+      },
+      {
+        id: "kevin",
+        folder: "kevin",
+        sender: "SUPER Kevin",
+        tag: "superman.gif",
+        hal: "binusian cerdas, aseli bangka 😹, awas ada hantuuuu🙀",
+        ucapan: null,
+        primaryMedia: "mp3",
+        expectMedia: true,
+      },
+      {
+        id: "kafui",
+        folder: "Kafui",
+        sender: "KAFIR",
+        tag: "bengkayang npc",
+        hal: "Fast, kind, flow",
+        ucapan: "Selamat HBD Aurel, semoga harimu penuh plot twist",
+        expectMedia: false,
+      },
+      {
+        id: "orangdalam",
+        folder: "orangdalam",
+        sender: '"Orang Dalam"',
+        tag: "man with a sad story",
+        hal: "pinter\nambis\nbaik",
+        ucapan: "Happy Birthday 🎉🎂 Aurell! Wish you all the best. Semoga di usia yang baru ini bisa terjadi banyak hal yang tercapai, mungkin dari target-target yang sebelumnya belum tercapai ataupun yang saat ini sedang digapai. Semoga pertemanan kita juga berlangsung lama dan juga semakin mendapatkan banyak teman di Binus.\nTerakhir sebelum ditutup kalimat/ucapannya🎁, semoga Selasa besok lancar UAP AlgoProg-nyaa.",
+        stripMetaNote: true,
+        expectMedia: false,
+      },
+      {
+        id: "edoy",
+        folder: "edoy",
+        sender: "edoy",
+        tag: "tau lah siapa ni",
+        hal: "-temen deket priscilla -satu kampung halaman ama jefry -cukup ambis",
+        ucapan: null,
+        primaryMedia: "mp4",
+        expectMedia: true,
+      },
+      {
+        id: "levis",
+        folder: "Levis",
+        sender: "Baju Levis",
+        tag: "Merek baju",
+        hal: null,
+        halNote: "titip salam aja dulu 👋",
+        ucapan: "Hanya ingin titip salam hangat & Happy Birthday buat Isabel! 🎂👋",
+        salamOnly: true,
+        expectMedia: false,
+      },
+      {
+        id: "albertman",
+        folder: "Albertman",
+        sender: "Albertman",
+        tag: "Doomsday tapi ini albert",
+        hal: "heheheheh",
+        ucapan: null,
+        primaryMedia: "mp3",
+        expectMedia: true,
+      },
+      {
+        id: "wiwin",
+        folder: "Wiwin",
+        sender: "Wiwin",
+        tag: "Win-win solution",
+        hal: "Aurel itu tegas, netral, ga suka basa basi",
+        ucapan: null,
+        primaryMedia: "mp3",
+        expectMedia: true,
+      },
+      {
+        id: "amel",
+        folder: "Amel",
+        sender: "Ce Amel",
+        tag: "beloved FP",
+        hal: "anaknya aktif, kontributif, murah senyum sihh",
+        ucapan: null,
+        primaryMedia: "mp4",
+        expectMedia: true,
+      },
+      {
+        id: "evan",
+        folder: "Evan",
+        sender: "M Evan Jo",
+        tag: "Joe Biden",
+        hal: null,
+        halNote: "titip salam aja dulu 👋",
+        ucapan: "Hanya ingin titip salam hangat & Selamat Ulang Tahun buat Isabel! 🎉👋",
+        salamOnly: true,
+        expectMedia: false,
+      },
+      {
+        id: "habibi",
+        folder: "Habibi",
+        sender: "Habibi",
+        tag: "Exams are finally over gng",
+        hal: "fine shii, ouu shii, type shii",
+        ucapan: "selamat HBD rel, semoga panjang-panjang dan keinginannya dikabulkan semua",
+        expectMedia: false,
+      },
+      {
+        id: "jordan",
+        folder: "Jordan",
+        sender: "Jordan",
+        tag: "the guy who planned this since beginning",
+        hal: "最喜欢你的积极😭😭",
+        ucapan: null,
+        primaryMedia: "mp4",
+        expectMedia: true,
+      },
+    ];
+
+    /* Random Emoji & Curated Minimalist Pastel Colors per Wish Card */
+    const RANDOM_EMOJIS = [
+      "🎀", "🌸", "🍓", "🧸", "🌷", "🍰", "🐰", "💌", "✨", "🫧",
+      "🍑", "🧁", "🐱", "🍭", "🦩", "🌙", "🍒", "💖", "🦄", "🌼",
+      "🎵", "☕", "🐼", "🦋", "🍉", "🌻", "🫡", "🎈", "💫", "🫶"
+    ];
+
+    const PASTEL_PALETTES = [
+      { bg: "#fff5f9", border: "#e59ab8", avatar: "#ffe3ee", tag: "#ffd6e6", ink: "#3f1c2d", accent: "#c2185b" },
+      { bg: "#f6f0ff", border: "#bfa2e8", avatar: "#ece0ff", tag: "#e2d1ff", ink: "#341e4d", accent: "#6d28d9" },
+      { bg: "#fff7ed", border: "#f2b88f", avatar: "#ffead8", tag: "#ffdec4", ink: "#4a2511", accent: "#c2410c" },
+      { bg: "#f0fdfa", border: "#8fd9c8", avatar: "#d8f6ef", tag: "#c4f0e5", ink: "#134139", accent: "#0f766e" },
+      { bg: "#eff6ff", border: "#9ec5f5", avatar: "#dcebff", tag: "#cce2ff", ink: "#173459", accent: "#1d4ed8" },
+      { bg: "#fefce8", border: "#e6d27a", avatar: "#fbf3c0", tag: "#f8eba3", ink: "#42340b", accent: "#a16207" },
+      { bg: "#fdf2f8", border: "#ec9dc4", avatar: "#fce0ef", tag: "#fad0e6", ink: "#4d1936", accent: "#be185d" },
+      { bg: "#f0fdf4", border: "#92d8a8", avatar: "#daf7e3", tag: "#c7f2d4", ink: "#173d24", accent: "#15803d" },
+    ];
+
+    function shuffleCopy(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function applyConfig() {
+      document.getElementById("cfg-marquee").textContent = PAGE_CONFIG.marquee;
+      document.getElementById("cfg-hero-tag").textContent = PAGE_CONFIG.heroTag;
+
+      const titleEl = document.getElementById("cfg-hero-title");
+      titleEl.innerHTML = "";
+      PAGE_CONFIG.heroTitle.split("\n").forEach((line, idx, arr) => {
+        titleEl.appendChild(document.createTextNode(line));
+        if (idx < arr.length - 1) titleEl.appendChild(document.createElement("br"));
+      });
+
+      document.getElementById("cfg-hero-zh").textContent = PAGE_CONFIG.heroZh;
+      document.getElementById("cfg-hero-sub").textContent = PAGE_CONFIG.heroSub;
+      document.getElementById("cfg-banner-bar").textContent = PAGE_CONFIG.bannerBar;
+      document.getElementById("cfg-photo-psa").textContent = PAGE_CONFIG.photoPsa;
+      document.getElementById("svg-isabel-line1").textContent = PAGE_CONFIG.svgIsabelLine1;
+      document.getElementById("svg-isabel-line2").textContent = PAGE_CONFIG.svgIsabelLine2;
+      document.getElementById("svg-stranger-line1").textContent = PAGE_CONFIG.svgStrangerLine1;
+      document.getElementById("svg-stranger-line2").textContent = PAGE_CONFIG.svgStrangerLine2;
+      document.getElementById("cfg-footer-note").textContent = PAGE_CONFIG.footerNote;
+      document.getElementById("wishes-titlebar").textContent = `birthday_wishes_inbox.eml (${WISHES_DATA.length} unread)`;
+    }
+
+    /* Clean helper for orangdalam meta-instruction & WhatsApp *bold* markers if fetched live */
+    function normalizeUcapanText(raw, item) {
+      let text = String(raw || "").trim();
+      if (item.stripMetaNote) {
+        text = text.replace(/^kau lah yang edit ulang\s*/i, "");
+        if (text.startsWith('"') && text.endsWith('"')) {
+          text = text.slice(1, -1);
+        }
+        if (text.startsWith('"') && text.endsWith('".')) {
+          text = text.slice(1, -2) + ".";
+        }
+      }
+      if (item.stripWhatsAppBold) {
+        text = text.replace(/\*([^*]+)\*/g, "$1");
+      }
+      return text.trim();
+    }
+
+    function formatHalHtml(raw) {
+      return String(raw || "")
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((s) => escapeHtml(s))
+        .join("<br />");
+    }
+
+    /* Audio ducking coordinator so voice notes, videos, and 8-bit song don't clash with OST */
+    const activeExternalAudio = new Set();
+    let ostTargetVolume = 0;
+    let ostMuted = false;
+    let ostStarted = false;
+    const ostAudio = document.getElementById("audio-ost");
+    const partyHornAudio = document.getElementById("audio-party-horn");
+    const ostBarFill = document.getElementById("ost-bar-fill");
+    const ostPct = document.getElementById("ost-pct");
+    const btnOstToggle = document.getElementById("btn-ost-toggle");
+
+    function applyOstVolume() {
+      const duckFactor = activeExternalAudio.size > 0 ? 0.12 : 1;
+      const effectiveVol = ostMuted ? 0 : Math.max(0, Math.min(0.65, ostTargetVolume * duckFactor));
+      ostAudio.volume = effectiveVol;
+      const pct = Math.round((ostMuted ? 0 : ostTargetVolume / 0.65) * 100);
+      ostBarFill.style.width = `${pct}%`;
+      ostPct.textContent = ostMuted ? "Mute" : `${pct}%`;
+      btnOstToggle.textContent = ostMuted ? "Unmute" : "Mute";
+    }
+
+    function updateOstFromScroll() {
+      if (!ostStarted) return;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      // Smooth ease-in curve: silent at top, gently rising as Isabel scrolls further
+      const eased = Math.pow(progress, 1.35);
+      ostTargetVolume = eased * 0.65;
+      applyOstVolume();
+    }
+
+    window.addEventListener("scroll", updateOstFromScroll, { passive: true });
+    window.addEventListener("resize", updateOstFromScroll);
+
+    btnOstToggle.addEventListener("click", () => {
+      ostMuted = !ostMuted;
+      if (!ostMuted && ostStarted && ostAudio.paused) {
+        ostAudio.play().catch(() => {});
+      }
+      applyOstVolume();
+    });
+
+    function bindMediaDucking(el, id) {
+      el.addEventListener("play", () => {
+        activeExternalAudio.add(id);
+        applyOstVolume();
+      });
+      ["pause", "ended", "error"].forEach((evt) => {
+        el.addEventListener(evt, () => {
+          activeExternalAudio.delete(id);
+          applyOstVolume();
+        });
+      });
+    }
+
+    /* Placeholder factory for missing ucapan.mp4 / ucapan.mp3 */
+    function buildMediaPlaceholder(folder, noteText) {
+      const box = document.createElement("div");
+      box.className = "wish-placeholder";
+      box.innerHTML = `<span>📭</span><span><b>Placeholder:</b> ${escapeHtml(noteText)}<br/><span style="font-size:10.5px;opacity:.8;">(menunggu <code>ASSETS/${escapeHtml(folder)}/ucapan.mp4</code>, <code>ucapan.mp3</code>, atau <code>ucapan.ogg</code>)</span></span>`;
+      return box;
+    }
+
+    function buildAudioPlayer(src, id, folder, container, extLabel = "ucapan.mp3") {
+      container.innerHTML = "";
+      const label = document.createElement("span");
+      label.className = "wish-media-label";
+      label.textContent = `🎙️ Voice note (${extLabel}):`;
+      const audio = document.createElement("audio");
+      audio.className = "wish-audio";
+      audio.controls = true;
+      audio.preload = "metadata";
+      audio.src = src;
+      bindMediaDucking(audio, `audio-${id}`);
+      audio.addEventListener("error", () => {
+        container.innerHTML = "";
+        container.appendChild(buildMediaPlaceholder(folder, `File ${extLabel} tidak ditemukan / gagal dimuat.`));
+      }, { once: true });
+      container.appendChild(label);
+      container.appendChild(audio);
+    }
+
+    function buildVideoPlayer(src, id, folder, container) {
+      container.innerHTML = "";
+      const label = document.createElement("span");
+      label.className = "wish-media-label";
+      label.textContent = "🎬 Video ucapan (ucapan.mp4):";
+      const video = document.createElement("video");
+      video.className = "wish-video";
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.src = src;
+      bindMediaDucking(video, `video-${id}`);
+      video.addEventListener("error", () => {
+        container.innerHTML = "";
+        container.appendChild(buildMediaPlaceholder(folder, "File ucapan.mp4 tidak ditemukan / gagal dimuat."));
+      }, { once: true });
+      container.appendChild(label);
+      container.appendChild(video);
+    }
+
+    /* Probe whether ucapan.mp4 / ucapan.mp3 / ucapan.ogg exists (works on BOTH file:// and http://) */
+    function probeOptionalMedia(folder, id, container) {
+      const mp4Path = `ASSETS/${folder}/ucapan.mp4`;
+      const mp3Path = `ASSETS/${folder}/ucapan.mp3`;
+      const oggPath = `ASSETS/${folder}/ucapan.ogg`;
+
+      const testVideo = document.createElement("video");
+      testVideo.preload = "metadata";
+      let resolved = false;
+
+      testVideo.addEventListener("loadedmetadata", () => {
+        if (resolved) return;
+        resolved = true;
+        buildVideoPlayer(mp4Path, id, folder, container);
+      }, { once: true });
+
+      testVideo.addEventListener("error", () => {
+        if (resolved) return;
+        const testMp3 = document.createElement("audio");
+        testMp3.preload = "metadata";
+        testMp3.addEventListener("loadedmetadata", () => {
+          if (resolved) return;
+          resolved = true;
+          buildAudioPlayer(mp3Path, id, folder, container, "ucapan.mp3");
+        }, { once: true });
+        testMp3.addEventListener("error", () => {
+          if (resolved) return;
+          const testOgg = document.createElement("audio");
+          testOgg.preload = "metadata";
+          testOgg.addEventListener("loadedmetadata", () => {
+            if (resolved) return;
+            resolved = true;
+            buildAudioPlayer(oggPath, id, folder, container, "ucapan.ogg");
+          }, { once: true });
+          testOgg.addEventListener("error", () => {
+            if (resolved) return;
+            resolved = true;
+            container.innerHTML = "";
+            container.appendChild(buildMediaPlaceholder(folder, "Belum ada ucapan teks, video, maupun voice note."));
+          }, { once: true });
+          testOgg.src = oggPath;
+        }, { once: true });
+        testMp3.src = mp3Path;
+      }, { once: true });
+
+      testVideo.src = mp4Path;
+    }
+
+    function renderWishes() {
+      const grid = document.getElementById("wishes-grid");
+      grid.innerHTML = "";
+
+      const emojiPool = shuffleCopy(RANDOM_EMOJIS);
+
+      WISHES_DATA.forEach((w, idx) => {
+        const emoji = emojiPool[idx % emojiPool.length];
+        const pal = PASTEL_PALETTES[Math.floor(Math.random() * PASTEL_PALETTES.length)];
+
+        const card = document.createElement("article");
+        card.className = "wish-card";
+        card.style.setProperty("--card-bg", pal.bg);
+        card.style.setProperty("--card-border", pal.border);
+        card.style.setProperty("--card-avatar-bg", pal.avatar);
+        card.style.setProperty("--card-tag-bg", pal.tag);
+        card.style.setProperty("--card-ink", pal.ink);
+        card.style.setProperty("--card-accent", pal.accent);
+
+        const halHtml = w.hal
+          ? `<div class="wish-hal" id="hal-${w.id}"><strong>1 hal tentang Isabel:</strong> ${w.hal.includes("\n") ? "<br />" : ""}${formatHalHtml(w.hal)}</div>`
+          : w.halNote
+            ? `<div class="wish-hal" id="hal-${w.id}"><strong>1 hal tentang Isabel:</strong> <em>${escapeHtml(w.halNote)}</em></div>`
+            : `<div class="wish-placeholder hal-empty" id="hal-${w.id}"><span>💭</span><span>1 hal tentang Isabel: [placeholder — hal.txt belum diisi]</span></div>`;
+
+        card.innerHTML = `
+          <div class="wish-avatar" aria-hidden="true">${emoji}</div>
+          <div>
+            <div class="wish-sender">
+              <span>${escapeHtml(w.sender)}</span>
+              <span class="wish-tag">${escapeHtml(w.tag)}</span>
+            </div>
+            ${halHtml}
+            <p class="wish-msg" id="msg-${w.id}" style="${w.ucapan ? "" : "display:none;"}">${w.ucapan ? escapeHtml(w.ucapan) : ""}</p>
+            <div class="wish-media-wrap" id="media-${w.id}"></div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+
+        const mediaWrap = document.getElementById(`media-${w.id}`);
+        if (w.primaryMedia === "mp4") {
+          buildVideoPlayer(`ASSETS/${w.folder}/ucapan.mp4`, w.id, w.folder, mediaWrap);
+        } else if (w.primaryMedia === "mp3") {
+          buildAudioPlayer(`ASSETS/${w.folder}/ucapan.mp3`, w.id, w.folder, mediaWrap, "ucapan.mp3");
+        } else if (w.primaryMedia === "ogg") {
+          buildAudioPlayer(`ASSETS/${w.folder}/ucapan.ogg`, w.id, w.folder, mediaWrap, "ucapan.ogg");
+        } else if (!w.ucapan && w.expectMedia) {
+          // Immediately show clean placeholder, then auto-probe if mp4/mp3/ogg gets added later
+          mediaWrap.appendChild(buildMediaPlaceholder(w.folder, "Belum ada ucapan teks, video, maupun voice note."));
+          probeOptionalMedia(w.folder, w.id, mediaWrap);
+        }
+
+        // If served via HTTP(S), dynamically refresh hal.txt & ucapan.txt if updated/added
+        if (location.protocol === "http:" || location.protocol === "https:") {
+          fetch(`ASSETS/${w.folder}/hal.txt`)
+            .then((r) => (r.ok ? r.text() : null))
+            .then((txt) => {
+              if (txt && txt.trim()) {
+                const halEl = document.getElementById(`hal-${w.id}`);
+                halEl.className = "wish-hal";
+                halEl.innerHTML = `<strong>1 hal tentang Isabel:</strong> ${txt.trim().includes("\n") ? "<br />" : ""}${formatHalHtml(txt)}`;
+              }
+            })
+            .catch(() => {});
+
+          fetch(`ASSETS/${w.folder}/ucapan.txt`)
+            .then((r) => (r.ok ? r.text() : null))
+            .then((txt) => {
+              const cleaned = normalizeUcapanText(txt, w);
+              if (cleaned) {
+                const msgEl = document.getElementById(`msg-${w.id}`);
+                msgEl.textContent = cleaned;
+                msgEl.style.display = "block";
+                if (!w.primaryMedia) mediaWrap.innerHTML = "";
+              }
+            })
+            .catch(() => {});
+        }
+      });
+    }
+
+    applyConfig();
+    renderWishes();
+
+    /* ================= SCROLL INTERVAL REVEAL ================= */
+    const intervalObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    document.querySelectorAll(".scroll-interval").forEach((el) => intervalObserver.observe(el));
+
+    /* ================= AUDIO CONTEXT & FLASHBANG INTRO ================= */
+    let audioCtx = null;
+    let partyHornTimer = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playFlashbangSound() {
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+
+      // 1. Sharp metallic pop / bang
+      const noiseDur = 0.42;
+      const sampleCount = Math.floor(ctx.sampleRate * noiseDur);
+      const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < sampleCount; i++) {
+        const env = Math.pow(1 - i / sampleCount, 2.2);
+        data[i] = (Math.random() * 2 - 1) * env;
+      }
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const noiseFilter = ctx.createBiquadFilter();
+      noiseFilter.type = "highpass";
+      noiseFilter.frequency.setValueAtTime(350, now);
+
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.setValueAtTime(0.9, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.01, now + noiseDur);
+
+      noise.connect(noiseFilter);
+      noiseFilter.connect(noiseGain);
+      noiseGain.connect(ctx.destination);
+      noise.start(now);
+
+      // 2. Sub-thump punch
+      const thump = ctx.createOscillator();
+      const thumpGain = ctx.createGain();
+      thump.type = "triangle";
+      thump.frequency.setValueAtTime(140, now);
+      thump.frequency.exponentialRampToValueAtTime(32, now + 0.18);
+      thumpGain.gain.setValueAtTime(0.8, now);
+      thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      thump.connect(thumpGain);
+      thumpGain.connect(ctx.destination);
+      thump.start(now);
+      thump.stop(now + 0.24);
+
+      // 3. Classic high-pitched flashbang ring
+      const ring = ctx.createOscillator();
+      const ringGain = ctx.createGain();
+      ring.type = "sine";
+      ring.frequency.setValueAtTime(3450, now + 0.02);
+      ringGain.gain.setValueAtTime(0.0001, now);
+      ringGain.gain.linearRampToValueAtTime(0.28, now + 0.06);
+      ringGain.gain.setValueAtTime(0.26, now + 0.9);
+      ringGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.7);
+      ring.connect(ringGain);
+      ringGain.connect(ctx.destination);
+      ring.start(now);
+      ring.stop(now + 2.8);
+    }
+
+    function schedulePartyHorn() {
+      if (partyHornTimer) clearTimeout(partyHornTimer);
+      partyHornTimer = setTimeout(() => {
+        partyHornAudio.currentTime = 0;
+        partyHornAudio.volume = 0.85;
+        partyHornAudio.play().catch((err) => console.warn("party-horn.mp3 blocked:", err));
+        launchConfetti(90);
+      }, 3000);
+    }
+
+    function startOstQuietly() {
+      if (ostStarted) return;
+      ostStarted = true;
+      ostAudio.volume = 0;
+      ostAudio.play().catch((err) => console.warn("OST.mp3 blocked:", err));
+      updateOstFromScroll();
+    }
+
+    function triggerFlashbang() {
+      const overlay = document.getElementById("flashbang-overlay");
+      overlay.classList.remove("bang");
+      void overlay.offsetWidth;
+      overlay.classList.add("bang");
+      try {
+        playFlashbangSound();
+      } catch (err) {
+        console.warn("Audio blocked:", err);
+      }
+      schedulePartyHorn();
+      setTimeout(() => launchConfetti(140), 750);
+    }
+
+    const introGate = document.getElementById("intro-gate");
+    document.getElementById("btn-open-flashbang").addEventListener("click", () => {
+      introGate.classList.add("gone");
+      document.body.classList.remove("locked");
+      startOstQuietly();
+      triggerFlashbang();
+    });
+
+    document.getElementById("btn-replay-flash").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      triggerFlashbang();
+    });
+
+    /* ================= CONFETTI ENGINE ================= */
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const COLORS = ["#ff7aa2", "#ffb3c6", "#ffe5ec", "#ffd479", "#b8f2e6", "#e85d92", "#ffffff"];
+
+    function launchConfetti(count = 130) {
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 80,
+          w: 6 + Math.random() * 7,
+          h: 6 + Math.random() * 9,
+          vx: (Math.random() - 0.5) * 5.5,
+          vy: 2.8 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.22,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces = confettiPieces.filter((p) => p.y < canvas.height + 30);
+      for (const p of confettiPieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        p.vx *= 0.995;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      if (confettiPieces.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function spawnFloater(text, x, y) {
+      const el = document.createElement("div");
+      el.className = "floater";
+      el.textContent = text;
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1800);
+    }
+
+    /* ================= SPOTLIGHT CONTROLS ================= */
+    const frame = document.getElementById("alip-frame");
+    const hat = document.getElementById("party-hat");
+    const shades = document.getElementById("deal-shades");
+    const caption = document.getElementById("alip-caption");
+
+    function updateCaption() {
+      const tags = [];
+      if (!hat.classList.contains("hidden")) tags.push("PARTY MODE");
+      if (!shades.classList.contains("hidden")) tags.push("ULTRA COOL");
+      if (frame.classList.contains("wide")) tags.push("WIDE ICA");
+      if (frame.classList.contains("spin")) tags.push("SPINNING");
+      if (frame.classList.contains("bounce")) tags.push("BOUNCING");
+      caption.textContent = tags.length
+        ? `STATUS: ${tags.join(" + ")} (Isabel)`
+        : "RANK: #1 BIRTHDAY GIRL • VIBE: 100/10";
+    }
+
+    function toggleBtn(btnId, cb) {
+      const btn = document.getElementById(btnId);
+      btn.addEventListener("click", () => {
+        btn.classList.toggle("active");
+        cb(btn.classList.contains("active"));
+        updateCaption();
+      });
+    }
+
+    toggleBtn("btn-hat", (on) => hat.classList.toggle("hidden", !on));
+    toggleBtn("btn-shades", (on) => {
+      shades.classList.toggle("hidden", !on);
+      if (on) launchConfetti(35);
+    });
+    toggleBtn("btn-bounce", (on) => {
+      frame.classList.toggle("bounce", on);
+      if (on) {
+        frame.classList.remove("spin");
+        document.getElementById("btn-spin").classList.remove("active");
+      }
+    });
+    toggleBtn("btn-spin", (on) => {
+      frame.classList.toggle("spin", on);
+      if (on) {
+        frame.classList.remove("bounce", "wide");
+        document.getElementById("btn-bounce").classList.remove("active");
+        document.getElementById("btn-wide").classList.remove("active");
+      }
+    });
+    toggleBtn("btn-wide", (on) => {
+      frame.classList.toggle("wide", on);
+      if (on) {
+        frame.classList.remove("spin");
+        document.getElementById("btn-spin").classList.remove("active");
+      }
+    });
+
+    document.getElementById("btn-confetti").addEventListener("click", (e) => {
+      launchConfetti(200);
+      const rect = e.currentTarget.getBoundingClientRect();
+      ["🎂", "Ica", "bel", "Au", "Aurel", "🎀"].forEach((t, idx) => {
+        setTimeout(() => spawnFloater(t, rect.left + Math.random() * rect.width, rect.top), idx * 90);
+      });
+    });
+
+    /* ================= GROUP PHOTO CONTROLS ================= */
+    const photoSvg = document.getElementById("photo-svg");
+    const photoInner = document.getElementById("photo-inner");
+    const enhanceLabel = document.getElementById("enhance-label");
+    const btnArrows = document.getElementById("btn-arrows");
+    const btnZoom = document.getElementById("btn-zoom");
+
+    btnArrows.addEventListener("click", () => {
+      const hidden = photoSvg.classList.toggle("hidden");
+      btnArrows.textContent = hidden ? "👀 Show Arrows (Easy Mode)" : "🙈 Hide Arrows (Hard Mode)";
+    });
+
+    btnZoom.addEventListener("click", () => {
+      const zoomed = photoInner.classList.toggle("zoomed");
+      enhanceLabel.classList.toggle("show", zoomed);
+      btnZoom.textContent = zoomed ? "🔙 Zoom Back Out" : "🔍 ENHANCE ON ISABEL!!";
+      if (zoomed) launchConfetti(50);
+    });
+
+    /* ================= CANDID MINI-GAMES ================= */
+    const tabCatch = document.getElementById("tab-catch");
+    const tabPuzzle = document.getElementById("tab-puzzle");
+    const panelCatch = document.getElementById("panel-catch");
+    const panelPuzzle = document.getElementById("panel-puzzle");
+
+    tabCatch.addEventListener("click", () => {
+      tabCatch.classList.add("active");
+      tabPuzzle.classList.remove("active");
+      panelCatch.classList.add("active");
+      panelPuzzle.classList.remove("active");
+    });
+
+    tabPuzzle.addEventListener("click", () => {
+      tabPuzzle.classList.add("active");
+      tabCatch.classList.remove("active");
+      panelPuzzle.classList.add("active");
+      panelCatch.classList.remove("active");
+    });
+
+    /* --- Game 1: Tangkap Ica! (Whack-a-Candid) --- */
+    const whackGrid = document.getElementById("whack-grid");
+    const catchScoreEl = document.getElementById("catch-score");
+    const catchTimeEl = document.getElementById("catch-time");
+    const catchBestEl = document.getElementById("catch-best");
+    const catchStatusEl = document.getElementById("catch-status");
+    const btnCatchStart = document.getElementById("btn-catch-start");
+    const CATCH_BEST_KEY = "isabel_candid_catch_best_v1";
+
+    let catchScore = 0;
+    let catchTime = 20;
+    let catchRunning = false;
+    let catchCountdownId = null;
+    let catchPopTimeoutId = null;
+    let activeCellIdx = -1;
+    let activeType = "normal";
+    let catchBest = parseInt(localStorage.getItem(CATCH_BEST_KEY) || "0", 10) || 0;
+    catchBestEl.textContent = catchBest;
+
+    const whackCells = [];
+    for (let i = 0; i < 9; i++) {
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "whack-cell";
+      cell.setAttribute("aria-label", `Kotak ${i + 1}`);
+      cell.innerHTML = `<img class="mole-img" src="ASSETS/isabel-candid.webp" alt="Isabel candid" /><span class="decoy-emoji" style="display:none;">👻</span>`;
+      cell.addEventListener("click", () => handleWhackClick(i));
+      whackGrid.appendChild(cell);
+      whackCells.push(cell);
+    }
+
+    function clearWhackCells() {
+      whackCells.forEach((c) => {
+        c.classList.remove("up", "crown", "decoy");
+        c.querySelector(".decoy-emoji").style.display = "none";
+      });
+      activeCellIdx = -1;
+    }
+
+    function scheduleNextPop() {
+      if (!catchRunning) return;
+      clearWhackCells();
+      const idx = Math.floor(Math.random() * 9);
+      const roll = Math.random();
+      activeCellIdx = idx;
+      const cell = whackCells[idx];
+
+      if (roll < 0.2) {
+        activeType = "decoy";
+        cell.classList.add("decoy");
+        cell.querySelector(".decoy-emoji").style.display = "inline";
+      } else if (roll < 0.42) {
+        activeType = "crown";
+        cell.classList.add("up", "crown");
+      } else {
+        activeType = "normal";
+        cell.classList.add("up");
+      }
+
+      const speed = Math.max(480, 920 - catchScore * 16);
+      catchPopTimeoutId = setTimeout(scheduleNextPop, speed);
+    }
+
+    function handleWhackClick(idx) {
+      if (!catchRunning || idx !== activeCellIdx) return;
+      const cell = whackCells[idx];
+      if (activeType === "decoy") {
+        catchScore = Math.max(0, catchScore - 1);
+        cell.classList.add("miss-flash");
+        catchStatusEl.textContent = "Aduh, kena hantu! (-1) 👻";
+        setTimeout(() => cell.classList.remove("miss-flash"), 180);
+      } else if (activeType === "crown") {
+        catchScore += 3;
+        cell.classList.add("hit-flash");
+        catchStatusEl.textContent = "NICE!! Bonus mahkota! (+3) 👑";
+        setTimeout(() => cell.classList.remove("hit-flash"), 180);
+      } else {
+        catchScore += 1;
+        cell.classList.add("hit-flash");
+        catchStatusEl.textContent = "Tertangkap! (+1) ✨";
+        setTimeout(() => cell.classList.remove("hit-flash"), 180);
+      }
+      catchScoreEl.textContent = catchScore;
+      clearTimeout(catchPopTimeoutId);
+      clearWhackCells();
+      catchPopTimeoutId = setTimeout(scheduleNextPop, 120);
+    }
+
+    function endCatchGame() {
+      catchRunning = false;
+      clearInterval(catchCountdownId);
+      clearTimeout(catchPopTimeoutId);
+      clearWhackCells();
+      btnCatchStart.disabled = false;
+      btnCatchStart.textContent = "▶ Main Lagi";
+
+      if (catchScore > catchBest) {
+        catchBest = catchScore;
+        localStorage.setItem(CATCH_BEST_KEY, String(catchBest));
+        catchBestEl.textContent = catchBest;
+      }
+
+      if (catchScore >= 18) {
+        catchStatusEl.textContent = `Selesai! Skor ${catchScore} — paparazzi profesional 📸✨`;
+        launchConfetti(140);
+      } else if (catchScore >= 10) {
+        catchStatusEl.textContent = `Selesai! Skor ${catchScore} — lumayan jago nangkep candid!`;
+        launchConfetti(70);
+      } else {
+        catchStatusEl.textContent = `Selesai! Skor ${catchScore} — Isabel terlalu cepat 😎`;
+      }
+    }
+
+    btnCatchStart.addEventListener("click", () => {
+      if (catchRunning) return;
+      catchRunning = true;
+      catchScore = 0;
+      catchTime = 20;
+      catchScoreEl.textContent = "0";
+      catchTimeEl.textContent = "20";
+      catchStatusEl.textContent = "Tangkap terus!";
+      btnCatchStart.disabled = true;
+      btnCatchStart.textContent = "Sedang bermain...";
+
+      scheduleNextPop();
+      catchCountdownId = setInterval(() => {
+        catchTime -= 1;
+        catchTimeEl.textContent = catchTime;
+        if (catchTime <= 0) endCatchGame();
+      }, 1000);
+    });
+
+    /* --- Game 2: Puzzle Candid 3x3 (Swap Tiles) --- */
+    const puzzleGrid = document.getElementById("puzzle-grid");
+    const puzzleMovesEl = document.getElementById("puzzle-moves");
+    const puzzleStateChip = document.getElementById("puzzle-state-chip");
+    const puzzleStatusEl = document.getElementById("puzzle-status");
+    const puzzlePeek = document.getElementById("puzzle-peek");
+    const btnPuzzlePeek = document.getElementById("btn-puzzle-peek");
+
+    let puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let puzzleSelected = null;
+    let puzzleMoves = 0;
+
+    function isPuzzleSolved() {
+      return puzzleOrder.every((val, idx) => val === idx);
+    }
+
+    function shufflePuzzle() {
+      puzzleOrder = shuffleCopy([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+      if (isPuzzleSolved()) {
+        [puzzleOrder[0], puzzleOrder[1]] = [puzzleOrder[1], puzzleOrder[0]];
+      }
+      puzzleSelected = null;
+      puzzleMoves = 0;
+      puzzleMovesEl.textContent = "0";
+      puzzleStateChip.textContent = "Status: Diacak";
+      puzzleStatusEl.textContent = "Pilih 2 potongan untuk ditukar ✦";
+      renderPuzzle();
+    }
+
+    function renderPuzzle() {
+      puzzleGrid.innerHTML = "";
+      puzzleOrder.forEach((pieceIdx, posIdx) => {
+        const tile = document.createElement("div");
+        tile.className = "puzzle-tile" + (puzzleSelected === posIdx ? " selected" : "");
+        const col = pieceIdx % 3;
+        const row = Math.floor(pieceIdx / 3);
+        tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+        tile.addEventListener("click", () => handlePuzzleClick(posIdx));
+        puzzleGrid.appendChild(tile);
+      });
+    }
+
+    function handlePuzzleClick(posIdx) {
+      if (isPuzzleSolved()) return;
+      if (puzzleSelected === null) {
+        puzzleSelected = posIdx;
+        renderPuzzle();
+        return;
+      }
+      if (puzzleSelected === posIdx) {
+        puzzleSelected = null;
+        renderPuzzle();
+        return;
+      }
+      [puzzleOrder[puzzleSelected], puzzleOrder[posIdx]] = [puzzleOrder[posIdx], puzzleOrder[puzzleSelected]];
+      puzzleSelected = null;
+      puzzleMoves += 1;
+      puzzleMovesEl.textContent = puzzleMoves;
+      renderPuzzle();
+
+      if (isPuzzleSolved()) {
+        puzzleStateChip.textContent = "Status: Selesai!";
+        puzzleStatusEl.textContent = `Berhasil disusun dalam ${puzzleMoves} gerakan! 🎉`;
+        launchConfetti(140);
+      }
+    }
+
+    document.getElementById("btn-puzzle-shuffle").addEventListener("click", shufflePuzzle);
+    btnPuzzlePeek.addEventListener("click", () => {
+      const showing = puzzlePeek.classList.toggle("show");
+      btnPuzzlePeek.textContent = showing ? "🙈 Sembunyikan" : "👀 Intip Asli";
+    });
+    shufflePuzzle();
+
+    /* ================= CANDLES & CAKE ================= */
+    const candles = Array.from(document.querySelectorAll(".candle"));
+    const wishStatus = document.getElementById("wish-status");
+
+    function updateWishStatus() {
+      const lit = candles.filter((c) => !c.classList.contains("out")).length;
+      if (lit === 0) {
+        wishStatus.textContent = "🎉 SEMUA LILIN PADAM! SEMOGA WISH ISABEL TERKABUL! 🎉";
+        launchConfetti(180);
+      } else {
+        wishStatus.textContent = `${lit} lilin masih menyala 🔥`;
+      }
+    }
+
+    candles.forEach((c) => {
+      c.addEventListener("click", () => {
+        if (!c.classList.contains("out")) {
+          c.classList.add("out");
+          updateWishStatus();
+        }
+      });
+    });
+
+    document.getElementById("btn-blow-all").addEventListener("click", () => {
+      candles.forEach((c, idx) => {
+        setTimeout(() => {
+          c.classList.add("out");
+          if (idx === candles.length - 1) updateWishStatus();
+        }, idx * 80);
+      });
+    });
+
+    document.getElementById("btn-relight").addEventListener("click", () => {
+      candles.forEach((c) => c.classList.remove("out"));
+      updateWishStatus();
+    });
+
+    /* ================= CHIPTUNE HAPPY BIRTHDAY ================= */
+    let isPlaying = false;
+    const btnSong = document.getElementById("btn-song");
+
+    const HBD_NOTES = [
+      [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [349.23, 1], [329.63, 2],
+      [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [392.00, 1], [349.23, 2],
+      [261.63, 0.75], [261.63, 0.25], [523.25, 1], [440.00, 1], [349.23, 1], [329.63, 1], [293.66, 1.8],
+      [466.16, 0.75], [466.16, 0.25], [440.00, 1], [349.23, 1], [392.00, 1], [349.23, 2.2],
+    ];
+
+    btnSong.addEventListener("click", () => {
+      if (isPlaying) return;
+      isPlaying = true;
+      btnSong.textContent = "🎶 PLAYING... 🎶";
+      activeExternalAudio.add("8bit-song");
+      applyOstVolume();
+      launchConfetti(60);
+
+      const ctx = getAudioCtx();
+      const beatSec = 0.34;
+      let t = ctx.currentTime + 0.05;
+
+      HBD_NOTES.forEach(([freq, beats]) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(freq, t);
+        osc.frequency.linearRampToValueAtTime(freq * 1.008, t + beats * beatSec * 0.5);
+        osc.frequency.linearRampToValueAtTime(freq, t + beats * beatSec);
+
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.09, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + beats * beatSec - 0.03);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + beats * beatSec);
+        t += beats * beatSec;
+      });
+
+      setTimeout(() => {
+        isPlaying = false;
+        activeExternalAudio.delete("8bit-song");
+        applyOstVolume();
+        btnSong.textContent = "🔊 Play 8-Bit HBD Song";
+      }, (t - ctx.currentTime) * 1000 + 80);
+    });
+
+    /* ================= MODAL SYSTEM ================= */
+    const modalBackdrop = document.getElementById("modal-backdrop");
+    const modalTitle = document.getElementById("modal-title");
+    const modalContent = document.getElementById("modal-content");
+
+    function openModal(title, html) {
+      modalTitle.textContent = title;
+      modalContent.innerHTML = html;
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("modal-ok").addEventListener("click", closeModal);
+    document.getElementById("modal-close-x").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    /* ================= GIFTS ================= */
+    document.querySelectorAll("[data-gift]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const type = btn.dataset.gift;
+        launchConfetti(80);
+        if (type === "money") {
+          openModal(
+            "bank_transfer_FAILED.exe",
+            `<div style="font-size:44px;">🏦❌</div>
+             <h3 style="margin:6px 0; color:var(--pink-deep);">Saldo Tidak Cukup!</h3>
+             <p style="font-family:'Courier New',monospace;font-size:12.5px; line-height:1.5;">
+               Sudah dicek dan isinya cuma... debu.<br/>
+               Ambil <b>Rp 1.000.000.000 uang Monopoli</b> dulu ya.<br/>
+               Jangan dihabisin sekaligus!
+             </p>`
+          );
+        } else if (type === "coffee") {
+          openModal(
+            "voucher_traktiran.exe",
+            `<div style="font-size:52px; animation: alip-bounce 0.55s infinite alternate;">☕</div>
+             <h3 style="margin:8px 0; color:var(--pink-deep);">VOUCHER AKTIF!</h3>
+             <p style="font-family:'Courier New',monospace;font-size:12.5px; line-height:1.55;">
+               Kamu berhak atas <b>1x Free Matcha / Kopi</b><br/>
+               di hari ulang tahunmu yang ke-18.<br/>
+               Screenshot ini &amp; tagih langsung biar nggak lupa!
+             </p>`
+          );
+        } else if (type === "cert") {
+          openModal(
+            "official_certificate.pdf",
+            `<div class="cert-border">
+               <div class="cert-title">Sertifikat Ulang Tahun</div>
+               <p style="font-size:11.5px;margin:4px 0;">Dokumen ini menyatakan secara resmi bahwa</p>
+               <p style="font-size:22px;font-weight:900;color:#b82d63;margin:8px 0;">${escapeHtml(PAGE_CONFIG.certName)}</p>
+               <p style="font-size:12.5px;margin:4px 0 10px; line-height:1.5;">
+                 resmi bertambah tua 1 tahun (18 tahun)<br/>
+                 dan 100% masih keren.<br/>
+                 Diterbitkan pada <b>${escapeHtml(PAGE_CONFIG.certDate)}</b>.
+               </p>
+               <div style="font-family:'Courier New',monospace;font-size:10.5px;border-top:1px solid #d98aa9;padding-top:6px;color:var(--ink-muted);">
+                 Tertanda: <i>Orang-orang di halaman ini</i>
+               </div>
+             </div>`
+          );
+        }
+      });
+    });
+
+    /* ================= RUNAWAY BUTTON ================= */
+    const runawayBox = document.getElementById("runaway-box");
+    const runawayBtn = document.getElementById("runaway-btn");
+    const runawayText = document.getElementById("runaway-text");
+    let dodges = 0;
+    let lastDx = 0;
+    const dodgeMsgs = [
+      "too slow",
+      "NOPE",
+      "TRY HARDER",
+    ];
+
+    function dodgeButton() {
+      if (dodges >= 3) return;
+      const pad = 12;
+      const minDx = pad - runawayBtn.offsetLeft;
+      const maxDx = runawayBox.clientWidth - pad - (runawayBtn.offsetLeft + runawayBtn.offsetWidth);
+      const minDy = (runawayText.offsetTop + runawayText.offsetHeight + 6) - runawayBtn.offsetTop;
+      const maxDy = runawayBox.clientHeight - pad - (runawayBtn.offsetTop + runawayBtn.offsetHeight);
+
+      const dir = lastDx > 0 ? -1 : lastDx < 0 ? 1 : (Math.random() > 0.5 ? 1 : -1);
+      const targetDx = dir > 0
+        ? maxDx * (0.7 + Math.random() * 0.3)
+        : minDx * (0.7 + Math.random() * 0.3);
+      const dx = Math.round(targetDx);
+      const dy = Math.round(minDy + Math.random() * Math.max(0, maxDy - minDy));
+
+      lastDx = dx;
+      runawayBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+      runawayText.textContent = "> " + dodgeMsgs[dodges];
+      dodges++;
+      if (dodges === 3) {
+        setTimeout(() => {
+          runawayBtn.style.transform = "translate(0, 0)";
+          runawayBtn.textContent = "KLIK AJA 😔";
+        }, 500);
+      }
+    }
+
+    runawayBtn.addEventListener("mouseenter", () => {
+      if (dodges < 3) dodgeButton();
+    });
+
+    runawayBtn.addEventListener("click", () => {
+      if (dodges < 3) {
+        dodgeButton();
+        return;
+      }
+      launchConfetti(180);
+      runawayText.textContent = "meiyou qian 😔🎉";
+      runawayBtn.textContent = "🎈 hbd isabel 🎈";
+      openModal(
+        "gotcha.exe",
+        `<div style="text-align:center;">
+          <iframe width="320" height="180" src="https://www.youtube.com/embed/Aq5WXmQQooo?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius:12px;margin:10px 0 16px;"></iframe>
+          <h3 style="margin:6px 0; color:var(--pink-deep);">KETIPU</h3>
+          <p style="font-size:13.5px; line-height:1.5;">
+            nggak ada uangnya LOL<br/>
+            Pokoknya <b>HAPPY BIRTHDAY ISABEL</b><br/>
+            Semoga saldo aslimu naik terus tahun ini! 💸
+          </p>
+        `
+      );
+    });
+  </script>
+</body>
+</html>
